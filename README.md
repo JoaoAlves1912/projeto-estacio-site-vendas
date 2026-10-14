@@ -1,4 +1,4 @@
-# TechStore — Site de Vendas
+# CyberPointStore — Site de Vendas
 
 Projeto acadêmico desenvolvido para a Estácio com o objetivo de construir uma loja virtual de informática usando HTML5 e CSS3. A identidade visual própria foi inspirada em referências de e-commerce de tecnologia, sem copiar textos, código ou imagens proprietárias.
 
