@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPointStore | Administração</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <script src="assets/js/admin.js" defer></script>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-header-inner">
+            <a class="marca" href="index.html"><span class="marca-icone">C</span><span>CyberPoint<span class="marca-destaque">Store</span></span></a>
+            <span class="ambiente">Administração local</span>
+            <a class="voltar-loja" href="produto.html">Ver catálogo ↗</a>
+        </div>
+    </header>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sobrelinha">GESTÃO DA LOJA</p>
+            <nav aria-label="Seções administrativas">
+                <a href="#dashboard" data-secao="dashboard" aria-current="page">Dashboard</a>
+                <a href="#produtos" data-secao="produtos">Produtos</a>
+            </nav>
+            <p class="aviso-local">Projeto acadêmico Estácio.<br>Painel sem autenticação, destinado exclusivamente ao uso local.</p>
+        </aside>
+        <main class="admin-container">
+            <div class="admin-titulo">
+                <div><p class="sobrelinha">CYBERPOINTSTORE</p><h1>Visão da operação</h1><p>Gerencie o catálogo e acompanhe seu estoque.</p></div>
+                <button id="atualizar-dados" class="botao botao-secundario" type="button">Atualizar dados</button>
+            </div>
+            <p id="feedback-admin" class="feedback-admin" role="status" aria-live="polite" hidden></p>
+            <p id="estado-dados" class="estado-dados" role="status">Consultando produtos…</p>
+            <section id="dashboard" aria-labelledby="titulo-dashboard">
+                <div class="secao-admin-titulo"><h2 id="titulo-dashboard">Dashboard</h2><a href="#produtos">Gerenciar produtos →</a></div>
+                <div class="indicadores" aria-live="polite">
+                    <article class="indicador"><span>Total de produtos</span><strong id="total-produtos">—</strong><small>Registros no catálogo</small></article>
+                    <article class="indicador"><span>Produtos disponíveis</span><strong id="total-disponiveis">—</strong><small>Ativos e com estoque maior que zero</small></article>
+                    <article class="indicador"><span>Produtos sem estoque</span><strong id="total-sem-estoque">—</strong><small>Quantidade em estoque igual a zero</small></article>
+                    <article class="indicador indicador-valor"><span>Valor estimado do estoque</span><strong id="valor-estoque">—</strong><small>Soma do preço × quantidade de todos os produtos</small></article>
+                </div>
+                <div class="painel nota-dashboard"><h3>Seu catálogo, sempre conectado</h3><p>Os indicadores usam os produtos consultados no banco. Após cadastrar, editar ou excluir, a lista e os totais são atualizados. Para alterações feitas em outra aba, use “Atualizar dados”.</p><p>O valor estimado usa o preço de venda cadastrado. Não representa custo de aquisição ou receita realizada.</p></div>
+            </section>
+            <section id="produtos" aria-labelledby="titulo-produtos" hidden>
+                <div class="secao-admin-titulo"><h2 id="titulo-produtos">Produtos</h2><button id="novo-produto" class="botao botao-azul" type="button">Novo produto</button></div>
+                <div class="painel editor-produto">
+                    <h3 id="titulo-formulario">Cadastrar produto</h3>
+                    <p class="texto-ajuda">Preencha todos os campos. Desmarque a disponibilidade para desativar o produto.</p>
+                    <form id="formulario-produto" class="admin-form">
+                        <input id="produto-id" type="hidden">
+                        <label>Nome<input id="produto-nome" required maxlength="120" placeholder="Nome do produto"></label>
+                        <label>Categoria<select id="produto-categoria" required><option value="notebooks">Notebooks</option><option value="monitores">Monitores</option><option value="perifericos">Periféricos</option><option value="audio">Áudio</option></select></label>
+                        <label class="campo-inteiro">Descrição<textarea id="produto-descricao" required maxlength="255" placeholder="Descreva as características do produto"></textarea></label>
+                        <label>Preço (R$)<input id="produto-preco" type="number" min="0" max="99999999.99" step="0.01" required placeholder="0,00"></label>
+                        <label>Estoque<input id="produto-estoque" type="number" min="0" max="4294967295" step="1" value="0" required></label>
+                        <label class="campo-inteiro">Imagem local<input id="produto-imagem" value="assets/notebook.svg" maxlength="180" required aria-describedby="ajuda-imagem"><small id="ajuda-imagem">Use um arquivo existente em assets/, por exemplo: assets/notebook.svg ou assets/mouse.svg.</small></label>
+                        <label class="admin-checkbox campo-inteiro"><input id="produto-disponivel" type="checkbox" checked> Produto ativo no catálogo</label>
+                        <div class="form-acoes campo-inteiro"><button id="salvar-produto" class="botao botao-azul" type="submit">Cadastrar produto</button><button id="cancelar-edicao" class="botao botao-secundario" type="button" hidden>Cancelar edição</button></div>
+                    </form>
+                </div>
+                <div class="painel lista-painel">
+                    <div class="secao-admin-titulo"><h3>Catálogo cadastrado</h3><span id="contagem-lista">Aguardando consulta</span></div>
+                    <div class="filtros-admin"><label>Buscar por nome<input id="busca-admin" type="search" placeholder="Digite o nome do produto"></label><label>Categoria<select id="filtro-categoria"><option value="todos">Todas as categorias</option><option value="notebooks">Notebooks</option><option value="monitores">Monitores</option><option value="perifericos">Periféricos</option><option value="audio">Áudio</option></select></label></div>
+                    <div class="tabela-wrapper" tabindex="0" role="region" aria-label="Lista de produtos, com rolagem horizontal em telas pequenas">
+                        <table><thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Preço</th><th scope="col">Estoque</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody id="lista-produtos"></tbody></table>
+                    </div>
+                    <p id="lista-vazia" class="lista-vazia" hidden>Nenhum produto corresponde aos filtros.</p>
+                </div>
+            </section>
+            <noscript>Ative o JavaScript para consultar o banco e gerenciar os produtos.</noscript>
+        </main>
+    </div>
+</body>
+</html>

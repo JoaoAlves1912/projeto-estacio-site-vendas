@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastro demonstrativo de cliente CyberPointStore.">
+    <title>CyberPointStore | Cadastro de cliente</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
+</head>
+
+<body>
+    <div class="faixa-oferta">Frete grátis nas compras acima de R$ 299,90 <span>•</span> Ofertas especiais por tempo
+        limitado</div>
+    <header class="cabecalho">
+        <div class="container cabecalho-principal"><a class="marca" href="index.html"><span
+                    class="marca-icone">C</span><span>CyberPoint<span class="marca-destaque">Store</span></span></a>
+            <form class="busca" action="produto.html" method="get"><label class="oculto" for="busca">Buscar
+                    produtos</label><input id="busca" name="busca" type="search"
+                    placeholder="O que você está procurando?"><button type="submit">⌕</button></form>
+            <div class="atalhos"><a href="cliente.html">◯ <span>Minha conta</span></a><a href="contatos.html">♡
+                    <span>Ajuda</span></a></div>
+        </div>
+        <nav class="navegacao">
+            <div class="container menu"><a href="index.html">Início</a><a href="produto.html">Produtos</a><a
+                    class="ativo" href="cliente.html">Clientes</a><a href="contatos.html">Contato</a><span
+                    class="menu-oferta">⚡ Até 30% de desconto em selecionados</span></div>
+        </nav>
+    </header>
+    <main class="pagina-interna">
+        <div class="container">
+            <div class="migalhas"><a href="index.html">Início</a> / Clientes</div>
+            <div class="formulario-layout">
+                <section class="texto-formulario">
+                    <p class="sobrelinha">CONTA CYBERPOINTSTORE</p>
+                    <h1>Faça seu cadastro</h1>
+                    <p>Preencha seus dados para conhecer melhor a experiência CyberPointStore. Este formulário é demonstrativo
+                        para a primeira entrega acadêmica.</p>
+                    <div class="lista-beneficios"><span>✓</span> Atendimento mais próximo<span>✓</span> Novidades e
+                        ofertas da loja<span>✓</span> Cadastro rápido e organizado</div>
+                </section>
+                <section class="painel-formulario">
+                    <h2>Dados do cliente</h2>
+                    <p class="texto-ajuda">Todos os campos indicados com * são obrigatórios.</p>
+                    <form id="formulario-cliente" action="#" method="get">
+                        <div class="campo"><label for="nome">Nome completo *</label><input id="nome" name="nome"
+                                type="text" autocomplete="name" required></div>
+                        <div class="campos-duplos">
+                            <div class="campo"><label for="cpf">CPF *</label><input id="cpf" name="cpf" type="text"
+                                    placeholder="000.000.000-00" required></div>
+                            <div class="campo"><label for="telefone">Telefone *</label><input id="telefone"
+                                    name="telefone" type="tel" placeholder="(00) 00000-0000" required></div>
+                        </div>
+                        <div class="campo"><label for="email">E-mail *</label><input id="email" name="email"
+                                type="email" required></div>
+                        <div class="campo"><label for="endereco">Endereço *</label><input id="endereco" name="endereco"
+                                type="text" required></div><button class="botao botao-azul" type="submit">Enviar
+                            cadastro</button>
+                        <p class="aviso-formulario">Preencha os campos acima com seus dados para facilitar o atendimento e proporcionar uma experiência mais personalizada.</p>
+                        <p id="feedback-cliente" class="feedback-formulario" role="status" aria-live="polite" hidden></p>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="container rodape-grid">
+            <div><a class="marca marca-rodape" href="index.html"><span class="marca-icone">C</span><span>CyberPoint<span
+                            class="marca-destaque">Store</span></span></a>
+                <p>Tecnologia para tornar suas ideias realidade.</p>
+            </div>
+            <div>
+                <h3>Atendimento</h3>
+                <p>Seg a sex, das 8h às 18h<br>(11) 4002-8922<br>atendimento@cyberpointstore.com.br</p>
+            </div>
+            <div>
+                <h3>Institucional</h3><a href="index.html">Sobre a CyberPointStore</a><a href="contatos.html">Fale conosco</a>
+            </div>
+            <div>
+                <h3>Atalhos</h3><a href="admin.html">Administração</a><a href="produto.html">Produtos</a><a href="cliente.html">Cadastro de cliente</a>
+            </div>
+        </div>
+        <div class="container rodape-base"><span>© 2026 CyberPointStore. Projeto acadêmico Estácio.</span><span>Compra segura
+                • Atendimento próximo</span></div>
+    </footer>
+    <script src="assets/js/validacoes.js" defer></script>
+</body>
+
+</html>

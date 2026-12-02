@@ -1,0 +1,66 @@
+.admin-header { background: #fff; border-bottom: 1px solid var(--borda); }
+.admin-header-inner { max-width: 1440px; margin: auto; min-height: 86px; padding: 20px 32px; display: flex; align-items: center; gap: 24px; }
+.ambiente { color: var(--muted); font-size: 12px; border-left: 1px solid var(--borda); padding-left: 24px; }
+.voltar-loja { margin-left: auto; color: var(--azul-claro); font-size: 13px; text-decoration: none; font-weight: 700; }
+.admin-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1440px; margin: auto; min-height: calc(100vh - 86px); }
+.admin-sidebar { background: var(--azul); padding: 34px 20px; color: #fff; }
+.admin-sidebar nav { display: grid; gap: 8px; margin-top: 24px; }
+.admin-sidebar nav a { color: #dce6ff; text-decoration: none; padding: 12px 16px; border-radius: 7px; font-size: 14px; }
+.admin-sidebar nav a[aria-current] { background: #fff; color: var(--azul); font-weight: 700; }
+.aviso-local { color: #bccbec; font-size: 12px; line-height: 1.8; margin-top: 48px; }
+.admin-container { min-width: 0; padding: 36px; }
+.admin-titulo, .secao-admin-titulo { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.admin-titulo h1 { font-size: 28px; margin: 0; letter-spacing: -.6px; }
+.admin-titulo p:not(.sobrelinha) { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.admin-container .sobrelinha { color: var(--azul-claro); }
+.secao-admin-titulo { margin-bottom: 20px; }
+.secao-admin-titulo h2 { font-size: 21px; margin: 0; }
+.secao-admin-titulo h3 { margin: 0; }
+.secao-admin-titulo a { color: var(--azul-claro); font-size: 13px; text-decoration: none; }
+.estado-dados { color: var(--muted); font-size: 12px; margin: 20px 0 28px; }
+.indicadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.indicador, .painel { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 24px; box-shadow: 0 3px 12px #15213d04; }
+.indicador { border-top: 3px solid #c6d8ff; }
+.indicador span { font-size: 13px; color: var(--muted); }
+.indicador strong { display: block; font-size: 34px; letter-spacing: -1px; margin: 12px 0 8px; overflow-wrap: anywhere; }
+.indicador small { color: var(--muted); font-size: 12px; }
+.indicador-valor { grid-column: 1 / -1; border-top-color: var(--azul-claro); }
+.indicador-valor strong { color: var(--azul); }
+.nota-dashboard { margin-top: 24px; }
+.nota-dashboard h3 { font-size: 16px; margin: 0 0 10px; }
+.nota-dashboard p, .texto-ajuda { color: var(--muted); font-size: 13px; }
+.editor-produto > h3 { margin: 0; font-size: 17px; }
+.admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.admin-form label, .filtros-admin label { display: grid; min-width: 0; gap: 7px; font-weight: 700; font-size: 13px; }
+.admin-form input:not([type="checkbox"]), .admin-form select, .admin-form textarea, .filtros-admin input, .filtros-admin select { min-width: 0; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 11px; font: inherit; color: var(--texto); background: #fff; }
+.admin-form textarea { min-height: 90px; resize: vertical; }
+.admin-form small { font-weight: 400; color: var(--muted); }
+.campo-inteiro { grid-column: 1 / -1; }
+.admin-form .admin-checkbox { display: flex; align-items: center; gap: 10px; }
+.admin-checkbox input { width: 17px; height: 17px; accent-color: var(--azul-claro); }
+.form-acoes { display: flex; gap: 12px; border-top: 1px solid var(--borda); padding-top: 20px; }
+.botao-secundario { background: #e8edf7; color: var(--azul); }
+.feedback-admin { padding: 13px 16px; border-radius: 7px; font-size: 14px; margin: 20px 0 0; }
+.feedback-admin.erro { background: #fff0f0; color: #9f2020; border: 1px solid #fecaca; }
+.feedback-admin.sucesso { background: #eaf8ef; color: #166534; border: 1px solid #bbf7d0; }
+.lista-painel { margin-top: 24px; }
+#contagem-lista { color: var(--muted); font-size: 12px; }
+.filtros-admin { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin: 20px 0; }
+.tabela-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { background: #f5f7fb; font-weight: 600; color: var(--muted); white-space: nowrap; }
+th, td { border-bottom: 1px solid var(--borda); padding: 14px 12px; font-size: 13px; }
+td:first-child { min-width: 160px; font-weight: 600; overflow-wrap: anywhere; }
+.acoes { display: flex; gap: 8px; }
+.acoes button { border: 0; border-radius: 5px; padding: 8px 10px; cursor: pointer; font: inherit; }
+.editar { background: #eaf1ff; color: #1e40af; }
+.excluir { background: #fff0f0; color: #991b1b; }
+.situacao { display: inline-block; white-space: nowrap; border-radius: 20px; padding: 4px 9px; font-size: 11px; background: #eaf8ef; color: #166534; }
+.situacao.inativo { background: #f1f5f9; color: #475569; }
+.situacao.sem-estoque { background: #fff5df; color: #92400e; }
+.lista-vazia { text-align: center; padding: 24px; color: var(--muted); }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #93b9ff; outline-offset: 3px; }
+@media (max-width: 1000px) { .admin-layout { grid-template-columns: 180px minmax(0, 1fr); } .admin-container { padding: 24px; } .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); } .indicador-valor { grid-column: auto; } }
+@media (max-width: 760px) { .admin-header-inner { padding: 18px; flex-wrap: wrap; gap: 12px; } .ambiente { display: none; } .admin-layout { display: block; } .admin-sidebar { padding: 12px 18px; } .admin-sidebar > p { display: none; } .admin-sidebar nav { display: flex; margin: 0; } .admin-sidebar nav a { flex: 1; text-align: center; } .admin-container { padding: 24px 16px; } .admin-titulo { align-items: flex-start; flex-direction: column; } .admin-titulo h1 { font-size: 26px; } .indicador, .painel { padding: 20px; } .admin-form, .filtros-admin { grid-template-columns: 1fr; } .form-acoes { flex-wrap: wrap; } }
+@media (max-width: 430px) { .indicadores { grid-template-columns: 1fr; } .secao-admin-titulo { flex-wrap: wrap; } .voltar-loja { margin-left: 0; } .marca { font-size: 21px; } }

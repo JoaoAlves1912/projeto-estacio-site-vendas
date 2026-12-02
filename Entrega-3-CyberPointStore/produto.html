@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de produtos de informática da CyberPointStore.">
+    <title>CyberPointStore | Produtos</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/produto.css">
+</head>
+
+<body>
+    <div class="faixa-oferta">Frete grátis nas compras acima de R$ 299,90 <span>•</span> Ofertas especiais por tempo
+        limitado</div>
+    <header class="cabecalho">
+        <div class="container cabecalho-principal"><a class="marca" href="index.html"><span
+                    class="marca-icone">C</span><span>CyberPoint<span class="marca-destaque">Store</span></span></a>
+            <form class="busca" action="produto.html" method="get"><label class="oculto" for="busca">Buscar
+                    produtos</label><input id="busca" name="busca" type="search"
+                    placeholder="O que você está procurando?"><button type="submit">⌕</button></form>
+            <div class="atalhos"><a href="cliente.html">◯ <span>Minha conta</span></a><a href="contatos.html">♡
+                    <span>Ajuda</span></a></div>
+        </div>
+        <nav class="navegacao">
+            <div class="container menu"><a href="index.html">Início</a><a class="ativo"
+                    href="produto.html">Produtos</a><a href="cliente.html">Clientes</a><a
+                    href="contatos.html">Contato</a><span class="menu-oferta">⚡ Até 30% de desconto em
+                    selecionados</span></div>
+        </nav>
+    </header>
+    <main class="pagina-interna">
+        <div class="container">
+            <div class="migalhas"><a href="index.html">Início</a> / Produtos</div>
+            <section class="cabecalho-pagina">
+                <div>
+                    <p class="sobrelinha">CATÁLOGO CYBERPOINTSTORE</p>
+                    <h1>Produtos para ir mais longe</h1>
+                    <p>Confira nossa seleção de equipamentos para estudo, trabalho e lazer.</p>
+                </div>
+                <div id="contador-produtos" class="filtro-resumo" aria-live="polite">Carregando produtos…</div>
+            </section>
+            <div class="controles-catalogo">
+                <div class="filtros" aria-label="Filtrar por categoria">
+                    <button class="filtro-ativo" type="button" data-categoria="todos" aria-pressed="true">Todos</button>
+                    <button type="button" data-categoria="notebooks" aria-pressed="false">Notebooks</button>
+                    <button type="button" data-categoria="monitores" aria-pressed="false">Monitores</button>
+                    <button type="button" data-categoria="perifericos" aria-pressed="false">Periféricos</button>
+                    <button type="button" data-categoria="audio" aria-pressed="false">Áudio</button>
+                </div>
+                <div class="ordenacao">
+                    <label for="ordenar">Ordenar por</label>
+                    <select id="ordenar" name="ordenar">
+                        <option value="padrao">Ordem padrão</option>
+                        <option value="menor-preco">Menor preço</option>
+                        <option value="maior-preco">Maior preço</option>
+                    </select>
+                </div>
+            </div>
+            <div id="catalogo-produtos" class="catalogo-grid"></div><noscript>Ative o JavaScript para consultar os produtos do banco.</noscript><p id="mensagem-sem-resultados" class="mensagem-sem-resultados" role="status" aria-live="polite" hidden>
+                Nenhum produto foi encontrado para os filtros selecionados.
+            </p>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="container rodape-grid">
+            <div><a class="marca marca-rodape" href="index.html"><span class="marca-icone">C</span><span>CyberPoint<span
+                            class="marca-destaque">Store</span></span></a>
+                <p>Tecnologia para tornar suas ideias realidade.</p>
+            </div>
+            <div>
+                <h3>Atendimento</h3>
+                <p>Seg a sex, das 8h às 18h<br>(11) 4002-8922<br>atendimento@cyberpointstore.com.br</p>
+            </div>
+            <div>
+                <h3>Institucional</h3><a href="index.html">Sobre a CyberPointStore</a><a href="contatos.html">Fale conosco</a>
+            </div>
+            <div>
+                <h3>Atalhos</h3><a href="admin.html">Administração</a><a href="produto.html">Produtos</a><a href="cliente.html">Cadastro de cliente</a>
+            </div>
+        </div>
+        <div class="container rodape-base"><span>© 2026 CyberPointStore. Projeto acadêmico Estácio.</span><span>Compra segura
+                • Atendimento próximo</span></div>
+    </footer>
+    <script src="assets/js/produtos.js" defer></script>
+    <script src="assets/js/catalogo-api.js" defer></script>
+</body>
+
+</html>
