@@ -2,94 +2,214 @@
 
 Loja virtual acadêmica desenvolvida para a Estácio. A terceira entrega reúne catálogo conectado ao banco de dados e painel administrativo para demonstrar o gerenciamento de produtos.
 
-## Tecnologias
+## O que é necessário
 
-- HTML5, CSS3 e JavaScript no front-end;
-- PHP 8 com PDO na API;
-- MySQL 8 para persistência;
-- Fetch API para comunicação assíncrona (AJAX).
+- Windows 10 ou Windows 11 (instruções principais abaixo);
+- PHP 8.1 ou superior, com `pdo_mysql` e `mbstring` habilitados;
+- MySQL Community Server 8.0 ou superior e o cliente `mysql`;
+- Navegador atualizado.
 
-## Funcionalidades
+Não é necessário VS Code, Composer, npm ou qualquer framework. O projeto não lê arquivos `.env`: as configurações são recebidas pelas variáveis de ambiente do processo PHP.
 
-- Catálogo com pesquisa, filtro por categoria e ordenação por preço;
-- Cadastro, consulta, edição e exclusão de produtos;
-- Dashboard administrativo com indicadores e atualização sem recarregar a página;
-- Validação no navegador e no servidor;
-- Formulários de cliente e contato demonstrativos, sem persistência.
+## Instalação no Windows
 
-## Estrutura
+### 1. Instalar o PHP
 
-```text
-Entrega-3-CyberPointStore/  versão principal: HTML, CSS, JS, PHP, SQL e instruções
+1. Baixe uma distribuição oficial do PHP para Windows em [windows.php.net/download](https://windows.php.net/download/). Prefira uma versão 8.1 ou superior **Non Thread Safe (NTS)** em ZIP, compatível com a arquitetura do Windows.
+2. Instale o [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) correspondente à arquitetura do PHP, se ainda não estiver instalado.
+3. Extraia o PHP, por exemplo, em `C:\PHP`.
+4. Copie `php.ini-development` para `php.ini` e abra o novo arquivo.
+5. Em `php.ini`, confirme ou ajuste `extension_dir = "ext"` e habilite estas extensões removendo o `;` do início das linhas:
+
+   ```ini
+   extension=pdo_mysql
+   extension=mbstring
+   ```
+
+6. Adicione `C:\PHP` ao `Path` do Windows e abra um novo terminal.
+
+Verifique no PowerShell:
+
+```powershell
+php --version
+php -m | Select-String 'PDO|pdo_mysql|mbstring'
 ```
 
-A pasta principal inclui `api/`, `assets/`, `database/` e `scripts/`. O arquivo `database/cyberpointstore.sql` cria o banco, a tabela e seis produtos de exemplo. As duas entregas anteriores são preservadas em seus snapshots e tags de versão.
+Verifique no CMD:
 
-## Requisitos acadêmicos
+```cmd
+php --version
+php -m | findstr /I "PDO pdo_mysql mbstring"
+```
 
-| Requisito | Atendimento |
-|---|---|
-| HTML, CSS e JavaScript | Interface e validações do catálogo e painel |
-| PHP | API de produtos |
-| MySQL via PDO | Persistência com consultas preparadas |
-| Cadastro, consulta, edição e exclusão | Operações CRUD pela API e pelo painel |
-| Comunicação AJAX | Fetch API com respostas JSON |
-| Apresentação do sistema funcionando | Catálogo e painel administrativo locais |
+O comando deve localizar `php.exe` e a lista deve conter `PDO`, `pdo_mysql` e `mbstring`.
 
-## Instalação e execução
+### 2. Instalar o MySQL
 
-Requisitos: PHP 8 ou superior com extensões `pdo_mysql` e `mbstring`, MySQL 8 e um navegador atualizado. Não há dependências JavaScript para instalar.
+1. Baixe o [MySQL Community Server para Windows](https://dev.mysql.com/downloads/mysql/) e execute o instalador oficial.
+2. Durante a instalação, defina a senha da conta administrativa `root` e mantenha o serviço MySQL habilitado para iniciar com o Windows.
+3. Use a porta padrão `3306`, salvo se ela já estiver ocupada.
+4. Confirme que o cliente está no `Path` abrindo um novo terminal:
 
-1. Instale e inicie o MySQL. Extraia a terceira entrega e abra um terminal na pasta `Entrega-3-CyberPointStore`.
-2. Importe o banco inicial. No Linux/macOS ou WSL:
+PowerShell:
 
-   ```bash
-   mysql -u root -p < database/cyberpointstore.sql
-   ```
+```powershell
+mysql --version
+```
 
-   No Windows, abra o cliente MySQL e execute `SOURCE C:/caminho/Entrega-3-CyberPointStore/database/cyberpointstore.sql;`.
+CMD:
 
-   O script é de instalação inicial. Ele cria `cyberpointstore`, `produtos` e os seis registros de demonstração. Não o reimporte sobre uma tabela já existente.
+```cmd
+mysql --version
+```
 
-3. Crie uma conta MySQL exclusiva para a aplicação e conceda acesso apenas à tabela `cyberpointstore.produtos`. Exemplo, executado pelo administrador do MySQL:
+Se `mysql` não for reconhecido, adicione ao `Path` a pasta `bin` da instalação, normalmente semelhante a `C:\Program Files\MySQL\MySQL Server 8.0\bin`, e abra outro terminal.
 
-   ```sql
-   CREATE USER 'cyberpoint_app'@'localhost' IDENTIFIED BY 'DEFINA_UMA_SENHA_LOCAL';
-   GRANT SELECT, INSERT, UPDATE, DELETE ON cyberpointstore.produtos TO 'cyberpoint_app'@'localhost';
-   ```
+### 3. Extrair a entrega
 
-   Use uma senha própria no seu ambiente. Se o PHP se conectar por outro host, ajuste o host da conta para corresponder à conexão.
+Baixe o ZIP da [Release v3.0.0](https://github.com/JoaoAlves1912/projeto-estacio-site-vendas/releases/tag/v3.0.0), extraia-o para uma pasta sem espaços ou acentos, se possível, e entre na pasta `Entrega-3-CyberPointStore`.
 
-4. Na mesma sessão de terminal, defina a senha e inicie o servidor PHP na pasta da terceira entrega:
+PowerShell:
 
-   ```bash
-   export CYBERPOINT_DB_PASSWORD='sua-senha-local'
-   # Use 3306 para MySQL convencional; o padrão configurado é 3307.
-   export CYBERPOINT_DB_PORT=3306
-   php -S 127.0.0.1:8000
-   ```
+```powershell
+Set-Location 'C:\caminho\para\Entrega-3-CyberPointStore'
+```
 
-   No PowerShell, defina as variáveis com `$env:CYBERPOINT_DB_PASSWORD='sua-senha-local'` e `$env:CYBERPOINT_DB_PORT='3306'`, depois execute `php -S 127.0.0.1:8000`.
+CMD:
 
-5. Acesse `http://127.0.0.1:8000/index.html`. A configuração aceita `CYBERPOINT_DB_HOST`, `CYBERPOINT_DB_PORT`, `CYBERPOINT_DB_NAME`, `CYBERPOINT_DB_USER` e `CYBERPOINT_DB_PASSWORD`; veja [as instruções completas da entrega 3](Entrega-3-CyberPointStore/README.md).
+```cmd
+cd /d C:\caminho\para\Entrega-3-CyberPointStore
+```
 
-## Acesso à avaliação
+### 4. Importar o banco de dados
 
-- Início: `http://127.0.0.1:8000/index.html`
-- Catálogo conectado: `http://127.0.0.1:8000/produto.html`
-- Painel administrativo: `http://127.0.0.1:8000/admin.html`
-- API JSON: `http://127.0.0.1:8000/api/produtos.php`
+O arquivo `database\cyberpointstore.sql` é um instalador inicial. Ele cria o banco `cyberpointstore`, a tabela `produtos` e seis produtos de demonstração. Não o importe novamente sobre uma instalação já inicializada.
 
-O painel não exige login. Para demonstrar o CRUD, cadastre um produto temporário, consulte e edite esse registro e, ao final, exclua somente o produto temporário. Os seis registros iniciais podem permanecer intactos.
+No **PowerShell**, execute na pasta da entrega:
+
+```powershell
+Get-Content -Raw .\database\cyberpointstore.sql | mysql --default-character-set=utf8mb4 -h 127.0.0.1 -P 3306 -u root -p
+```
+
+No **CMD**, execute na pasta da entrega:
+
+```cmd
+type database\cyberpointstore.sql | mysql --default-character-set=utf8mb4 -h 127.0.0.1 -P 3306 -u root -p
+```
+
+Digite a senha do `root` quando solicitado. Se o seu MySQL estiver em outra porta, substitua `3306` nos comandos.
+
+Depois, crie uma conta exclusiva para a aplicação. Entre no cliente MySQL:
+
+```text
+mysql -h 127.0.0.1 -P 3306 -u root -p
+```
+
+No prompt do MySQL, execute uma vez, usando uma senha criada por você:
+
+```sql
+CREATE USER 'cyberpoint_app'@'localhost' IDENTIFIED BY 'SUA_SENHA_LOCAL';
+GRANT SELECT, INSERT, UPDATE, DELETE ON cyberpointstore.produtos TO 'cyberpoint_app'@'localhost';
+FLUSH PRIVILEGES;
+SELECT COUNT(*) FROM cyberpointstore.produtos;
+```
+
+O último comando deve retornar `6` em uma instalação nova. Não coloque essa senha em arquivos do projeto ou no Git.
+
+## Executar no Windows
+
+As variáveis devem ser definidas no mesmo terminal que inicia o PHP. Os valores abaixo correspondem a uma instalação MySQL convencional na porta `3306`.
+
+### PowerShell
+
+```powershell
+$env:CYBERPOINT_DB_HOST = '127.0.0.1'
+$env:CYBERPOINT_DB_PORT = '3306'
+$env:CYBERPOINT_DB_NAME = 'cyberpointstore'
+$env:CYBERPOINT_DB_USER = 'cyberpoint_app'
+$env:CYBERPOINT_DB_PASSWORD = 'SUA_SENHA_LOCAL'
+php -S 127.0.0.1:8000 -t .
+```
+
+### CMD
+
+```cmd
+set "CYBERPOINT_DB_HOST=127.0.0.1"
+set "CYBERPOINT_DB_PORT=3306"
+set "CYBERPOINT_DB_NAME=cyberpointstore"
+set "CYBERPOINT_DB_USER=cyberpoint_app"
+set "CYBERPOINT_DB_PASSWORD=SUA_SENHA_LOCAL"
+php -S 127.0.0.1:8000 -t .
+```
+
+Mantenha essa janela aberta enquanto usar a aplicação. Para interromper o servidor, pressione `Ctrl+C`. As variáveis definidas com `set` ou `$env:` valem apenas para a janela atual e não são gravadas no repositório.
+
+## Variáveis de ambiente reais
+
+Estas são as variáveis lidas por `configuracao.php`:
+
+| Variável | Padrão no código | Uso |
+|---|---|---|
+| `CYBERPOINT_DB_HOST` | `127.0.0.1` | Endereço do MySQL |
+| `CYBERPOINT_DB_PORT` | `3307` | Porta do MySQL; use `3306` na instalação convencional do Windows |
+| `CYBERPOINT_DB_NAME` | `cyberpointstore` | Nome do banco |
+| `CYBERPOINT_DB_USER` | `cyberpoint_app` | Usuário da aplicação |
+| `CYBERPOINT_DB_PASSWORD` | sem padrão; obrigatória | Senha do usuário da aplicação |
+
+O valor da senha não pode ficar vazio. `CYBERPOINT_DB_PORT` deve ser numérica; o host e o nome do banco também passam por validação. Se você fechar o terminal, defina as variáveis novamente antes de iniciar o PHP.
+
+## Endereços da aplicação
+
+Com o servidor PHP em execução:
+
+- Início: <http://127.0.0.1:8000/index.html>
+- Catálogo conectado: <http://127.0.0.1:8000/produto.html>
+- Painel administrativo: <http://127.0.0.1:8000/admin.html>
+- Produtos no painel: <http://127.0.0.1:8000/admin.html#produtos>
+- API JSON: <http://127.0.0.1:8000/api/produtos.php>
+
+O painel não exige login. Para a demonstração, cadastre um produto temporário, consulte e edite-o e, ao final, exclua apenas esse produto. Preserve os seis produtos iniciais.
+
+## Alternativas
+
+### Linux e macOS
+
+Instale PHP 8.1+, MySQL 8+ e as extensões `pdo_mysql` e `mbstring` pelo gerenciador do sistema. Na pasta da entrega, importe o SQL com:
+
+```bash
+mysql --default-character-set=utf8mb4 -h 127.0.0.1 -P 3306 -u root -p < database/cyberpointstore.sql
+```
+
+Defina as mesmas cinco variáveis com `export` e inicie:
+
+```bash
+export CYBERPOINT_DB_HOST=127.0.0.1
+export CYBERPOINT_DB_PORT=3306
+export CYBERPOINT_DB_NAME=cyberpointstore
+export CYBERPOINT_DB_USER=cyberpoint_app
+export CYBERPOINT_DB_PASSWORD='SUA_SENHA_LOCAL'
+php -S 127.0.0.1:8000 -t .
+```
+
+### WSL
+
+Use os comandos Linux dentro da distribuição WSL, apontando para o caminho montado em `/mnt/c/...`. A porta e as cinco variáveis seguem a mesma regra. WSL não é necessário para o fluxo nativo do Windows.
+
+### Docker
+
+Docker é opcional. Se você já tiver um MySQL em container publicado no host, use a porta publicada pelo container (o ambiente de desenvolvimento deste projeto usava `3307`) em `CYBERPOINT_DB_PORT` e nos comandos `mysql`. O pacote não exige Docker nem inclui um container obrigatório; não remova volumes ou bancos existentes sem confirmar o ambiente.
 
 ## Entregas e Releases
 
 - [Entrega 1 — v1.0.0](https://github.com/JoaoAlves1912/projeto-estacio-site-vendas/releases/tag/v1.0.0)
 - [Entrega 2 — v2.0.0](https://github.com/JoaoAlves1912/projeto-estacio-site-vendas/releases/tag/v2.0.0)
 - [Entrega 3 — v3.0.0](https://github.com/JoaoAlves1912/projeto-estacio-site-vendas/releases/tag/v3.0.0)
-
-Download direto do pacote da terceira entrega: [CyberPointStore-Entrega-3.zip](https://github.com/JoaoAlves1912/projeto-estacio-site-vendas/releases/download/v3.0.0/CyberPointStore-Entrega-3.zip).
+- [Download direto do pacote da terceira entrega](https://github.com/JoaoAlves1912/projeto-estacio-site-vendas/releases/download/v3.0.0/CyberPointStore-Entrega-3.zip)
 
 ## Limitações
 
-O painel é uma demonstração local sem autenticação, autorização, CSRF ou HTTPS; não deve ser publicado aberto na internet. Os formulários de cliente e contato não enviam nem armazenam dados. A página inicial contém destaques estáticos; o catálogo completo consulta o banco. Não há pedidos, pagamentos, upload de imagens, paginação ou sincronização automática entre abas.
+O painel e a API não têm autenticação, autorização, CSRF ou HTTPS. Use-os somente em ambiente local confiável; não publique o painel na internet. Os formulários de cliente e contato são demonstrativos e não armazenam dados. Não há pedidos, pagamentos, login, carrinho ou upload de imagens.
+
+## Validação desta documentação
+
+Neste ambiente foram confirmados os nomes das variáveis no código, os caminhos dos arquivos, a existência das páginas e a sintaxe dos exemplos de comandos. A execução completa do MySQL, a importação efetiva do banco e o acesso HTTP dependem de PHP/MySQL instalados e não foram realizados aqui. Os comandos específicos de WSL, Docker, Linux e macOS também não foram testados nesta máquina Windows.
