@@ -1,0 +1,147 @@
+.cabecalho-pagina {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.cabecalho-pagina h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+
+.cabecalho-pagina p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+.filtro-resumo {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.filtros {
+    display: flex;
+    gap: 9px;
+}
+
+.controles-catalogo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.filtros button,
+.filtro-ativo {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.filtro-ativo {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+}
+
+.ordenacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ordenacao select {
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    background: #fff;
+    color: var(--texto);
+    padding: 8px 10px;
+    font: inherit;
+}
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.card-catalogo {
+    padding: 14px;
+}
+
+.card-catalogo .imagem-produto {
+    height: 190px;
+}
+
+.card-catalogo .botao {
+    width: 100%;
+    margin-top: 12px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.disponibilidade {
+    color: #168451 !important;
+    font-weight: 700;
+}
+
+.mensagem-sem-resultados {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    color: var(--muted);
+    padding: 24px;
+    text-align: center;
+}
+
+@media(max-width: 760px) {
+    .cabecalho-pagina {
+        align-items: start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .filtros {
+        overflow: auto;
+    }
+
+    .controles-catalogo {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filtros > * {
+        white-space: nowrap;
+    }
+
+    .ordenacao {
+        justify-content: flex-end;
+    }
+
+    .catalogo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 430px) {
+    .catalogo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: 31px;
+    }
+}
